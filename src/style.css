@@ -1277,3 +1277,74 @@ details[open] > summary::before {
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ── Student Challenge (the shared panel brings its own stylesheet) ───── */
+/* The shared stylesheet draws the callout, its link and the two badges with --accent,
+   which :root above already defines. */
+#app > .challenge-callout {
+  margin: 0 0 1.25rem;
+  background-color: var(--surface);
+}
+.challenge-callout a {
+  font-weight: 700;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--surface-3);
+  --student-border: var(--border);
+  --student-border-strong: var(--edge);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--good);
+  --student-ok-bg: #0e2a1b;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: #2b2108;
+  --student-alarm: var(--bad);
+  --student-alarm-bg: #2e1015;
+  --student-alarm-ink: var(--text);
+  --student-display: var(--sans);
+  --student-mono: var(--mono);
+  box-sizing: border-box;
+  /* The width and gutters of #app, so the panel lines up with the cards above it. */
+  width: calc(100% - 2 * clamp(1rem, 3vw, 2rem));
+  max-width: calc(78rem - 2 * clamp(1rem, 3vw, 2rem));
+  margin: 0 auto 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* Only the shared bar is sticky out here; the chapter row ends with <main>. */
+  scroll-margin-top: calc(var(--cl-topbar-h) + 1rem);
+}
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
+}
+#challenge pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+/* This lab draws every disclosure as a box; the shared panel expects none and has no side
+   padding, so its text would touch the border. */
+#challenge details {
+  padding: 0 0.85rem;
+}
+#challenge details[open] {
+  padding-bottom: 0.85rem;
+}
+/* The worked explanation has three parts, one paragraph each. */
+#challenge #student-reference-explanation {
+  white-space: pre-line;
+}

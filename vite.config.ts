@@ -1,4 +1,6 @@
 import { defineConfig } from 'vitest/config';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 /**
  * Ships to GitHub Pages under the repo-name subpath, so `base` must be the real
@@ -6,6 +8,10 @@ import { defineConfig } from 'vitest/config';
  * `data:` URI; a root-absolute `/foo` 404s under a project subpath.
  */
 export default defineConfig({
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ directory: 'python', fileName: 'return-path-python-kit.zip', prefix: 'return-path-python-kit' }),
+  ],
   base: '/crypto-lab-return-path/',
   build: { target: 'es2022' },
   worker: { format: 'es' },

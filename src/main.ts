@@ -23,6 +23,7 @@ import { switchPanel } from './ui/switchPanel.ts';
 import { contextPanel, honestyPanel } from './ui/contextPanel.ts';
 import { CHAPTERS, chapterNav, teaser, trackTopbarHeight } from './ui/teaser.ts';
 import { buildShareUrl, copyToClipboard, readShareState } from './ui/share.ts';
+import { mountReturnPathChallenge } from './student-challenge.ts';
 
 function hero(): HTMLElement {
   return el('div', { class: 'cl-hero' }, [
@@ -45,6 +46,45 @@ function hero(): HTMLElement {
       }),
     ]),
   ]);
+}
+
+/** The link to the Challenge, directly after the hero. */
+function challengeCallout(): HTMLElement {
+  return el('aside', { class: 'challenge-callout', 'aria-label': 'Student challenge' }, [
+    el('a', { href: '#challenge', text: '🎯 Challenge — write your own attack in Python and measure it →' }),
+  ]);
+}
+
+/**
+ * The Challenge panel stands after the exhibits, outside <main> and before Further reading
+ * and the footer. It is drawn once and never again, so a student's program survives every
+ * rerun above it. The exhibits fill in from a Worker, so the page grows after the first
+ * paint: a link to the panel is followed again once the arrival runs have finished, unless
+ * the reader has already scrolled, clicked or typed since following it.
+ */
+function mountChallenge(arrival: Promise<unknown>): void {
+  const panel = document.getElementById('challenge');
+  if (!panel) return;
+  mountReturnPathChallenge(panel);
+  const asked = (): boolean => location.hash === '#challenge' || location.hash.startsWith('#share=');
+  let moved = false;
+  for (const type of ['wheel', 'touchmove', 'pointerdown', 'keydown']) {
+    window.addEventListener(type, () => { moved = true; }, { passive: true });
+  }
+  const open = (): void => {
+    moved = false;
+    // Earlier Challenge links in the Crypto Lab catalog used these two names.
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+      panel.scrollIntoView({ block: 'start' });
+    }
+  };
+  open();
+  window.addEventListener('hashchange', open);
+  const settled = new Promise((resolve) => setTimeout(resolve, 10_000));
+  void Promise.race([arrival, settled]).then(() => {
+    if (asked() && !moved) panel.scrollIntoView({ block: 'start' });
+  });
 }
 
 function intro(): HTMLElement {
@@ -187,22 +227,26 @@ function mount(): void {
     honestyPanel(),
   ]);
 
-  app.append(hero(), main);
+  app.append(hero(), challengeCallout(), main);
   document.body.append(footer());
   trackTopbarHeight();
   trackChapters();
 
-  function runAll(): void {
+  function runAll(): Promise<unknown> {
     tease.render(sboxName());
     cipher.render(sboxName());
-    void decay.run(sboxName());
-    void impossible.run(sboxName());
-    void sieve.run(sboxName());
-    void boomerang.run(sboxName(), sw.currentCaseId());
-    void sw.run(sboxName());
+    return Promise.allSettled([
+      decay.run(sboxName()),
+      impossible.run(sboxName()),
+      sieve.run(sboxName()),
+      boomerang.run(sboxName(), sw.currentCaseId()),
+      sw.run(sboxName()),
+    ]);
   }
 
-  sboxSelect.addEventListener('change', runAll);
+  sboxSelect.addEventListener('change', () => {
+    void runAll();
+  });
 
   // A case change in Act 5 changes which boomerang Act 4 is measuring, so the
   // two stay in step rather than quietly disagreeing about which trail is under
@@ -270,7 +314,7 @@ function mount(): void {
   // The arrival state is measured, not empty. A page that renders its panels and
   // waits for a press leaves five regions blank, and a blank region is what an
   // accessibility scan reports as perfectly accessible.
-  runAll();
+  mountChallenge(runAll());
 }
 
 mount();

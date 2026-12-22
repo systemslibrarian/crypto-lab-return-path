@@ -336,7 +336,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // ── The teaser: the page's headline claim, above the fold ───────────────
   await expect(page.locator('#teaser .teaser-cell-val')).toHaveCount(2);
   await expect(page.locator('#teaser-step')).toBeEnabled();
-  await expect(page.locator('.chapter-link')).toHaveCount(5);
+  // Five acts and, last, the Challenge.
+  await expect(page.locator('.chapter-link')).toHaveCount(6);
 
   // Result containers are labelled REGIONS with a busy flag, not live statuses:
   // a `status` wrapped around a whole panel re-reads charts, tables and verdicts
@@ -345,7 +346,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
     await expect(page.locator(panel)).toHaveAttribute('role', 'region');
     await expect(page.locator(panel)).not.toHaveAttribute('aria-busy', 'true');
   }
-  await expect(page.locator('[role="status"]')).toHaveCount(7);
+  // Counted inside #app: the Challenge panel below the exhibits brings live regions of its own.
+  await expect(page.locator('#app [role="status"]')).toHaveCount(7);
 
   // ── The shipped defaults, named ─────────────────────────────────────────
   await expect(page.locator('#global-sbox')).toHaveValue('weak');
@@ -373,8 +375,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // The count is pinned as well as the state, because an accidental `open` on a
   // new disclosure is exactly the kind of thing that changes what gets scanned
   // without changing anything that looks like a test.
-  await expect(page.locator('details')).toHaveCount(DISCLOSURE_COUNT);
-  await expect(page.locator('details[open]')).toHaveCount(0);
+  // Counted inside #app, like the live regions: the Challenge panel has its own disclosures.
+  await expect(page.locator('#app details')).toHaveCount(DISCLOSURE_COUNT);
+  await expect(page.locator('#app details[open]')).toHaveCount(0);
 
   await settle(page);
   await expectNotBlank(page, `${theme} first paint`);
@@ -1124,4 +1127,16 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
     await expect(page.locator('.seg-btn[aria-pressed="true"]')).toHaveAttribute('data-case', 'ladder');
     await scanAt('after Reset everything, with the disclosures still open');
   }
+
+  // ── The Challenge: every folded part open, a finished batch, then a stopped run ──
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('the Challenge after a finished batch, every part open');
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('the Challenge after a run that stopped on an error');
 }

@@ -112,6 +112,8 @@ export const CHAPTERS: readonly { id: string; label: string }[] = [
   { id: 'act3', label: 'Key sieve' },
   { id: 'act4', label: 'Boomerang' },
   { id: 'act5', label: 'Switch explains it' },
+  // The Challenge is not an act, so its link carries no act number.
+  { id: 'challenge', label: 'Challenge' },
 ];
 
 export function chapterNav(): HTMLElement {
@@ -122,7 +124,7 @@ export function chapterNav(): HTMLElement {
       CHAPTERS.map((c, i) =>
         el('li', { class: 'chapter-item', role: 'listitem' }, [
           el('a', { class: 'chapter-link', href: `#${c.id}`, 'data-chapter': c.id }, [
-            el('span', { class: 'chapter-num', 'aria-hidden': 'true', text: String(i + 1) }),
+            ...(c.id.startsWith('act') ? [el('span', { class: 'chapter-num', 'aria-hidden': 'true', text: String(i + 1) })] : []),
             document.createTextNode(c.label),
           ]),
         ])

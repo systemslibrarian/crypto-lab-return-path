@@ -43,6 +43,11 @@ ciphertexts is chosen only after the first pair comes back. That is a strong
 assumption, stated on screen before the boomerang runs, and it is why rectangle
 attacks — which drop the decryption half — exist.
 
+**Challenge.** Below the exhibits, students write the boomerang themselves in
+Python, in the page: they make the second pair of each quartet *inside* the
+three-round cipher, through a guess of the key in the way, and recover the last
+two round keys K3 and K4. See **Challenge** below.
+
 **Not production cryptography.** An 8-bit block holds 256 plaintexts and a
 16-bit key 65 536 keys. This cipher is a teaching target built to be broken in
 front of you. Nothing here is a statement about a cipher anyone deploys.
@@ -107,6 +112,9 @@ acts in order.
 6. **Why anyone cares.** Skipjack, IDEA, COCONUT98, AES-192/256, and the
    Murphy → Cid et al. correction, with round counts checked and complexities
    deliberately not quoted.
+7. **Challenge.** Write the boomerang in Python and use it to recover the last
+   two round keys of the three-round cipher. Linked from a callout under the
+   title and from the last chapter link.
 
 Plus a permanent honesty panel, outside every disclosure.
 
@@ -198,6 +206,52 @@ wired to a test:
   separate exhaustive implementation. The page reports which key it found and
   how many it tried.
 
+## Challenge: Recover Two Round Keys with Your Own Boomerang
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-return-path/#challenge)
+runs Python in the page. It has one exercise, at advanced level.
+
+| What the program receives | What it must return |
+| --- | --- |
+| `oracle.info()`: the S-box, the wiring, the number of rounds and the two budgets; `oracle.encrypt(values)` and `oracle.decrypt(values)` for lists of bytes | `bytes([k3, k4])`: the round key of round 3, then the final mixing key K4 |
+
+The cipher is the lab's own `encrypt` and `decrypt` (`src/crypto/spn.ts`) with three
+rounds and the textbook S-box, as in Acts 4 and 5. Every game has four new round
+keys K1..K4, **independent random bytes**: with the exhibits' 16-bit key schedule a
+program could simply try all 65 536 keys. One game allows 256 encryptions and 256
+decryptions, counted separately: every value once, because the block has only 256.
+A game is won when both bytes are right. A guess wins 1 game in 65 536. A wrong call,
+a call over a budget, a wrong return type, an exception or a timeout ends the run as
+an error, never as a win.
+
+**The idea and the predicted numbers.** The worked solution takes the 128 plaintext
+pairs with difference `0x0b` of the "Disjoint S-boxes" case. For each guess of K4 it
+undoes the final key and the last S-boxes, XORs both values with `0x11` and runs both
+steps again. With the right guess that is the difference `0xc0` after the S-boxes of
+round 2, in the high S-box, while the pair's `0x08` is in the low one. So the round trip
+closes for every state (16/16 and 16/16, Act 5), and only round 1 is left to chance:
+p = 8/16 (Act 4), so 128 × p² = **32** quartets come back. For K3 it also undoes the
+S-boxes of round 2 and XORs their input with `0x22`; then nothing is left to chance and
+all **128** come back. Counted by a separate C program for every value of K2
+and K3 (K1 and K4 cannot change the counts): the right K4 always gives exactly 32 and
+every wrong guess at most 13; the right K3 always gives 128 and every wrong guess at
+most 64. So the worked solution wins every game. The starter (`bytes([0, 0])`) and the
+control (the same program with both changes made to the ciphertexts, as in Act 4, so
+the guess is not used) win only when K3 and K4 are both 0.
+
+On this 8-bit block the decryption table could also be computed from the encryption
+table. Other attacks work too: the key sieve of Act 3 and a differential attack find both
+keys with encryptions alone, and a unit test shows it. The game checks only the two keys
+and cannot see which attack was used. The panel says so. The result is about this toy
+cipher only.
+
+The rules are in `src/challenge/boomerang-keys.ts`. Pyodide is served from this site
+and loads only on the first run.
+
+**Python kit.** The panel links to `return-path-python-kit.zip`, which plays the same
+game on your own computer with Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
+
 ## Real-World Usage
 
 Round counts are from the primary papers. **Data and time complexities are
@@ -240,11 +294,12 @@ npm run dev          # http://localhost:5173/crypto-lab-return-path/
 ```
 
 ```sh
-npm test             # 160 unit tests (Vitest)
+npm test             # 8 Python kit tests, then 169 unit tests (Vitest)
 npm run build        # tsc --noEmit && vite build
 npx playwright install chromium
 npm run test:a11y    # the axe WCAG 2.1 A/AA gate
-npm run test:claims  # 53 claims tests + 7 entry-experience gates
+npm run test:claims  # 53 claims tests + 7 entry-experience gates + 15 Challenge tests
+npm run test:challenge-mutations  # 48 deliberate mistakes in the Challenge rules, each caught by a named test
 ```
 
 `npx playwright install chromium` — never `--with-deps`. That apt step wedged 547
@@ -268,7 +323,8 @@ This is the third lab on one cipher, and the three are meant to be read in order
 
 ## Build & Verify
 
-**160 unit tests (Vitest), all passing.** The checks that matter most:
+**169 unit tests (Vitest), all passing**, 9 of them for the Challenge, plus **8 tests
+for the Python kit**. The checks that matter most:
 
 | What | Where |
 |---|---|
@@ -289,6 +345,7 @@ This is the third lab on one cipher, and the three are meant to be read in order
 | Intervals resample keys, not quartets: the cluster bootstrap is wider than the pooled Wilson interval, and the distinguisher survives the correction at the shipped default | `src/crypto/experiments.test.ts` |
 | `bestTrail` and `bestDifferential` each maximise what their name says, against an exhaustive sweep of all 65 025 endpoint pairs — and disagree from four rounds on | `src/crypto/trails.test.ts` |
 | Latest-request-wins: out-of-order and twenty-deep responses authorise exactly one render, the newest, and a stale answer cannot clear the busy state | `src/ui/latest.test.ts` |
+| The Challenge reproduces a separate C program's codebook and return counts, wins fresh games with the inside change, and loses them with the change outside; each part of the win rule, every refusal and both budgets are tested on their own | `src/challenge/boomerang-keys.test.ts`, `python/tests/test_kit.py` |
 
 **The WCAG 2.1 A/AA gate** (`e2e/a11y.spec.ts`) drives the lab through every
 state it teaches — all eight quartet steps, all four switch cases, every refusal
@@ -311,6 +368,14 @@ a forced invariant breach must remove every sieve success claim. Zero sampled
 matches, estimates below a positive interval, and a detectable return deficit
 are checked separately. Case stories and complete quartet states follow both
 the selected S-box and the split.
+
+**The Challenge** (`e2e/challenge.spec.ts`, 15 tests, run by `npm run test:claims`)
+runs real Python in the page: the worked solution wins every game, the starter and the
+control win none, every broken rule is an error, and the panel passes axe at three
+widths. **48 deliberate mistakes** in the rules (`scripts/challenge-mutations.mjs`) are
+each caught by a named unit test; `npm run test:challenge-mutations` applies them one at a
+time. `python/fixtures/boomerang-keys.json` was computed by the separate C program
+`python/fixtures/boomerang-keys.c`; its four-round vectors match the 16 pinned above.
 
 **The entry gate** (`e2e/entry.spec.ts`, 7 tests) enforces the things that make
 the page enterable rather than merely correct: a real interaction inside the

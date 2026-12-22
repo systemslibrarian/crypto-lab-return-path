@@ -1,0 +1,298 @@
+{
+  "recordedAt": "2026-12-22T15:41:39.410Z",
+  "testFile": "src/challenge/boomerang-keys.test.ts",
+  "sourceSha256": "40fab58ce9b4650a353be8e201c5d389099142f8e2b779e898b6fd56f192fbfe",
+  "baselineArtifactSha256": "8705fc06086de3c1e7b799108fe13db9825db6a2abef0ca8bd8079d132fe0caf",
+  "restoredArtifactSha256": "8705fc06086de3c1e7b799108fe13db9825db6a2abef0ca8bd8079d132fe0caf",
+  "mutations": [
+    {
+      "name": "any K4 counts",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "40ccc3a0d3416fb53c69b214e030d7eb8f03493ca93d3ca47306eadeaa17a82e",
+      "failedTest": "needs the right K4 and the right K3, each on its own"
+    },
+    {
+      "name": "any K3 counts",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "fa0077d9fb9f353a63a0ad4b53b39ba26da6bf5081fd309ef56754a787b705ed",
+      "failedTest": "needs the right K4 and the right K3, each on its own"
+    },
+    {
+      "name": "K4 is read from the first byte",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "edd876729df8e6393eba22922624be92c86d6cda0e4aff47c339f62eaf6d7608",
+      "failedTest": "needs the right K4 and the right K3, each on its own"
+    },
+    {
+      "name": "K3 is compared with K2",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "a4dac4f82884040576213a1f8a065bbe5c4a1d468f86b1e5c13504ebd545dd62",
+      "failedTest": "needs the right K4 and the right K3, each on its own"
+    },
+    {
+      "name": "K4 is dropped from the win",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "af504facd3575ac123e15488daba91fce66403a31d444bf5798ae3db73eef669",
+      "failedTest": "needs the right K4 and the right K3, each on its own"
+    },
+    {
+      "name": "K3 is dropped from the win",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "bc8074a0dbe18d970147e3420ef7d88bec988c682ae3e5fe5108f307aeef274e",
+      "failedTest": "needs the right K4 and the right K3, each on its own"
+    },
+    {
+      "name": "every game has the same round keys",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "51327cebf8e7d90cfa44beaf1e684c083963605814de6bad094657456e94832a",
+      "failedTest": "deals four new independent round keys for every game"
+    },
+    {
+      "name": "K4 repeats K3",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "c1572c4f02f0c73f9428a67103fd298f275f404059f0d40bb76908c97baf4666",
+      "failedTest": "deals four new independent round keys for every game"
+    },
+    {
+      "name": "K1 is always 0",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "79d0d60cbefe303ca315d38eb1a83cb281c937b766528baa5c3b3e11a7adba27",
+      "failedTest": "deals four new independent round keys for every game"
+    },
+    {
+      "name": "K2 repeats K1",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "a55f59277cb347215a189ef143e7d519860005e7089750b742b005d831a878c2",
+      "failedTest": "deals four new independent round keys for every game"
+    },
+    {
+      "name": "K3 has only 128 values",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "fbc47d9d4bd0c2c4ad8bf28c9ffa80af090274ab8a9d0cecd9b32bd3b6875986",
+      "failedTest": "deals four new independent round keys for every game"
+    },
+    {
+      "name": "the round keys come from a 16-bit key, as in the exhibits",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "c65c7d11cd4bd3dce4623d253199cd48ba987e435cb3c7ad60e9289040a2f051",
+      "failedTest": "deals four new independent round keys for every game"
+    },
+    {
+      "name": "the round keys are used in the wrong order",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "2559ea10cdfbe7f9b1eda067f78f61cccd69d541d29691eed24b0888c42c0aba",
+      "failedTest": "reproduces the codebook, the return counts and the four-round vectors of the C program"
+    },
+    {
+      "name": "the oracle encrypts four rounds",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "c68c0909f7e50a0743672376a59527765ba8b72c4b87e07f572740212e865523",
+      "failedTest": "reproduces the codebook, the return counts and the four-round vectors of the C program"
+    },
+    {
+      "name": "the decryption oracle encrypts",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "b14be8fdd673de72cb47300db99593f6a81c8e40251db94794522e2b201efbe5",
+      "failedTest": "reproduces the codebook, the return counts and the four-round vectors of the C program"
+    },
+    {
+      "name": "the game uses the PRESENT S-box",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "a85af8d6521632ea2bd924a91bd70daf47ce9b9d3081331b129cd0927d75566e",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "info names four rounds",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "c793574c052dae2211ceeaf1e0c8083461987c31ccef5b616b1736e20eee8fcf",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "info gives the inverse S-box",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "38ed0aa3b0f8766000e7c433495e5f1985752c5b9f1c5c70a4e54ddb74d6aba1",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "info gives the wiring backwards",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "0ebf4c46e4e135cd0b784e7afe9154a3091426cb3693eb717644234cc724befe",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "info gives the wrong block size",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "26db481ec037a045687912ad6b023a4d329b34b3993d0c1259561675ef48c316",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "info gives the wrong encryption budget",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "61967f8bf5b5f87c9641831a99f7d5ba916c6c9cbb0c669ba4adcfa0c97096a3",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "info gives the wrong decryption budget",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "678065cf86345234e942ae0673cca656fe19249c7f8006938d2903f738db9145",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "info gives away the final mixing key",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "69cd0dbcd426e553f2056057eabb57641996e2abf8d1f3aa7f6618d69a2110ea",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "more encryptions than the page says",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "7063d2c244800e3b05959252d299ae86ce953ea8aeb1ac5201cec2b12f878c1e",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "fewer decryptions than the page says",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "9bc7fa220e143f7fc3f541c76db562930149617605942772d229a612e6d15107",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "longer lists than the page says",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "a912b9553f2cbacb71f1c4e98c7a87bad5b75cf16db31cfbbec248a474cc3ad9",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "more free info calls than the page says",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "3202f38469b28b0352832190319f4b4a6d4b20133220b077770ae282213fe317",
+      "failedTest": "pins the limits and discloses the public tables and nothing else"
+    },
+    {
+      "name": "the budget is not enforced",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "5abddbc2292b4b61e2bbd69d776539846f86594a032fa1741d1bbf5a71a68b45",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "every call starts a new budget",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "c4e9536a0d69b613630f2bbd3daff33f168f0c97da111528ff858e4f37d73d31",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "the two budgets are one",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "630c9003b28b8ee1aa8321b06bc41109894d579c3dff272df0920895f921ea48",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "the info limit is not enforced",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "a2894c7a29e61d92765173262409bfb1020aa02e006b4edb72ecee02e725eb80",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "a01a5b68c693a9f53bcb1a4e4bb6651fd9c2d5e4641e4a8f29c2244fdae21435",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "an empty list is accepted",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "904c93d1b04467e610e09236c31442268a433057485fbb9b527e6a34ccef24b3",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "a list of any length is accepted",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "4eb72af4d8f8a677007513e3c8f23b0b61e582eac2885480d644e3c49038acdd",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "negative values are accepted",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "c53e42534b240df10d00417414c6ba7929b4a6f164513f1085e2ca9c8769eb5c",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "the value 256 is accepted",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "d1df671a8f47107c3dd4535aeabd106a79e7a62f090696d06687746948b049ef",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "fractions are accepted",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "aae2e10237640f589e55623c9e6f59267d1ebd93c291f367030e502bb5ae7db2",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "a single number is accepted as a list",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "a39bab70245cf938ee18e8f9f0fb8520a7177c6002f470e3e7b7990626ce1ff4",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "an answer of any length is accepted",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "e8edbd8162acb556123630b323b1d0f1cf807fa41789ea3a15b7e4838bf3bac8",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "a list is accepted as the answer",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "001ef07dd1891efbc1cc9a0719b78953e251ee96a4bc31c34c384f6d00fd98af",
+      "failedTest": "stops the game on a wrong answer, a malformed call, an argument to info() or too many values"
+    },
+    {
+      "name": "the first failed part is K3",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "db5f7b06e7c215480c3a3900bad7003056f08c16e71ac88e8a82c76add29ce21",
+      "failedTest": "explains a win and each kind of loss in plain words"
+    },
+    {
+      "name": "the win message mixes up the two keys",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "53e25d24f70e5c6052de8bd432588301115f6ff059832e63d2124753e31df714",
+      "failedTest": "explains a win and each kind of loss in plain words"
+    },
+    {
+      "name": "the K3 message shows the answer instead of the key",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "0fa5e4b1d0184cb6bb35f1ad831a221d0856e9337967d356a17b86c4679a08a2",
+      "failedTest": "explains a win and each kind of loss in plain words"
+    },
+    {
+      "name": "the decryptions are reported as encryptions",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "137cc4d2423aef442ec759f625aa8726c20584a21d4e40707368e46cc055ab56",
+      "failedTest": "explains a win and each kind of loss in plain words"
+    },
+    {
+      "name": "the record counts decryptions as encryptions",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "8d9ee181e74d6b00409975143f5bedaffa5c8a142e19dc36d13c867f89b3dc52",
+      "failedTest": "records both keys, the answer and the queries counted separately"
+    },
+    {
+      "name": "the record mixes up the two keys",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "bf853266c46d15ca59ca12ee13292d24bb522fe86a31ac35d949334dd2b3f147",
+      "failedTest": "records both keys, the answer and the queries counted separately"
+    },
+    {
+      "name": "the record calls a wrong K4 right",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "a8d0594fc089a9d93ec72a5405792422cd97f1b6f05893aac3cd71ad25118ba2",
+      "failedTest": "records both keys, the answer and the queries counted separately"
+    },
+    {
+      "name": "the record counts encryptions as decryptions",
+      "file": "src/challenge/boomerang-keys.ts",
+      "artifactSha256": "689c6a9890d71bc6eeb666242c9e9e86f113fc822b63028116872af0be9c1f3b",
+      "failedTest": "records both keys, the answer and the queries counted separately"
+    }
+  ],
+  "allKilled": true
+}
