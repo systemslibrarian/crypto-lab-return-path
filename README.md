@@ -63,10 +63,11 @@ sentence rather than asserting either.
 
 ## Exhibits
 
-The page opens on the result: a live teaser showing the two table entries side by
-side — `0/16` one way, `16/16` on the round trip — with one action that lands you
-in Act 5 with the quartet already stepping. A chapter navigator follows, then the
-acts in order.
+Under the title, the Challenge callout and the exhibit strip, which links every
+act in page order and the Challenge last. The page then opens on the result: a
+live teaser showing the two table entries side by side — `0/16` one way, `16/16`
+on the round trip — with one action that lands you in Act 5 with the quartet
+already stepping. Then the acts in order.
 
 0. **The cipher you already broke.** The S-box, the bit permutation and the key
    schedule, shown the way the sibling labs show them. A disclosure notes the
@@ -114,7 +115,7 @@ acts in order.
    deliberately not quoted.
 7. **Challenge.** Write the boomerang in Python and use it to recover the last
    two round keys of the three-round cipher. Linked from a callout under the
-   title and from the last chapter link.
+   title and from the last cell of the exhibit strip.
 
 Plus a permanent honesty panel, outside every disclosure.
 

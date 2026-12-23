@@ -86,12 +86,19 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+/* One content column. #app (hero, exhibit strip, <main>) and, after it, the
+   Challenge panel, Further reading, Related demos and the scripture footer share
+   the same left and right edges. */
+.page-column {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
 /* Scoped to #app, not global: the shared top bar is always dark and
    self-contained, and a global rule here would fight it. */
 #app {
-  max-width: 78rem;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 2rem) 3rem;
+  padding-bottom: 3rem;
 }
 
 #app p {
@@ -844,19 +851,6 @@ details[open] > summary::before {
   color: var(--warn);
 }
 
-.scripture-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 2.5rem;
-  padding: 1.25rem clamp(1rem, 3vw, 2rem);
-  text-align: center;
-}
-.scripture-footer p {
-  margin: 0;
-  color: var(--text-dim);
-  font-size: 0.88rem;
-  font-style: italic;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -976,66 +970,70 @@ details[open] > summary::before {
   text-decoration: none;
 }
 
-/* ── chapter navigator ────────────────────────────────────────────────── */
+/* ── exhibit strip ────────────────────────────────────────────────────── */
 :root {
   /* Overwritten at runtime by measuring the shared bar; this is the fallback. */
   --cl-topbar-h: 63px;
 }
-.chapters {
-  position: sticky;
-  top: var(--cl-topbar-h);
-  z-index: 40;
-  margin: 0 0 1.25rem;
-  padding: 0.4rem 0;
-  background-color: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-.chapter-list {
-  display: flex;
-  gap: 0.4rem;
-  list-style: none;
+/* The strip. --strip-line is the cell boundary: the control edge, 4.30:1 on --bg and
+   4.03:1 on --surface. Each cell draws its own top and left line; the list draws the
+   right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--edge); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
   margin: 0;
-  padding: 0 0 0.15rem;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-.chapter-item {
-  flex: 0 0 auto;
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-.chapter-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.7rem;
-  border: 1px solid var(--edge);
-  border-radius: 999px;
-  color: var(--text) !important;
-  text-decoration: none !important;
-  font-size: 0.8rem;
-  white-space: nowrap;
-  min-height: 2.1rem;
+/* `#app a` paints every link in the accent with an underline; a strip cell is not prose. */
+#app a.exhibit-strip-item { color: var(--text); text-decoration: none; }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+/* Drawn inside the cell: the list's overflow would clip the lab's ring drawn outside it. */
+#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+/* Eight cells: below this width one row would squeeze the titles, so two rows of four. */
+@media (min-width: 761px) and (max-width: 960px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-.chapter-link:hover {
-  border-color: var(--accent);
-  background-color: var(--accent-soft);
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.chapter-link[aria-current='true'] {
-  border-color: var(--accent);
-  background-color: var(--accent);
-  color: var(--accent-ink) !important;
-  font-weight: 700;
-}
-.chapter-num {
-  font-family: var(--mono);
-  font-weight: 700;
-  color: var(--text-dim);
-}
-.chapter-link[aria-current='true'] .chapter-num {
-  color: var(--accent-ink);
-}
-/* Anchor jumps must not land under the sticky bar plus the sticky chapter row. */
+/* Anchor jumps must not land under the sticky shared bar. */
 #app section[id] {
-  scroll-margin-top: calc(var(--cl-topbar-h) + 3.6rem);
+  scroll-margin-top: calc(var(--cl-topbar-h) + 1rem);
 }
 
 /* ── announcement + run metadata ──────────────────────────────────────── */
@@ -1261,27 +1259,41 @@ details[open] > summary::before {
   overflow-wrap: anywhere;
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ── the end of the page: Further reading, Related demos, scripture footer ── */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
-/* Related demos follows Further reading, in the same column. */
-.related-demos { width: calc(100% - 2rem); max-width: 1100px; margin: 0 auto 1.5rem; }
-.related-demos h2 { margin: 0 0 0.5rem; }
-.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
-.related-demos a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+/* The pill edge is the control edge, so it keeps 3:1 on the page. */
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* ── Student Challenge (the shared panel brings its own stylesheet) ───── */
 /* The shared stylesheet draws the callout, its link and the two badges with --accent,
@@ -1321,14 +1333,12 @@ details[open] > summary::before {
   --student-display: var(--sans);
   --student-mono: var(--mono);
   box-sizing: border-box;
-  /* The width and gutters of #app, so the panel lines up with the cards above it. */
-  width: calc(100% - 2 * clamp(1rem, 3vw, 2rem));
-  max-width: calc(78rem - 2 * clamp(1rem, 3vw, 2rem));
-  margin: 0 auto 1.25rem;
+  /* After <main>, in the same column as the cards above it. */
+  margin: 0 0 1.25rem;
   padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  /* Only the shared bar is sticky out here; the chapter row ends with <main>. */
+  /* Only the shared bar is sticky. */
   scroll-margin-top: calc(var(--cl-topbar-h) + 1rem);
 }
 #challenge,

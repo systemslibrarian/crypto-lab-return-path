@@ -56,7 +56,8 @@ test.describe('Return Path Challenge', () => {
     expect(CONTROL.match(/return c \^ 0x/g)).toHaveLength(2);
     await page.goto('./#challenge');
     await expect(page.locator('#challenge')).toContainText('256 encryptions and 256 decryptions per game, counted separately');
-    await expect(page.locator('.chapter-link').last()).toHaveText('Challenge');
+    // Named by its title alone: the strip's number beside it is aria-hidden.
+    await expect(page.locator('.chapter-link').last()).toHaveAccessibleName('Challenge');
     await expect(page.locator('.chapter-link').last()).toHaveAttribute('href', '#challenge');
     await page.locator('#student-code').fill(SOLUTION);
     await page.locator('#student-trials').fill('10');

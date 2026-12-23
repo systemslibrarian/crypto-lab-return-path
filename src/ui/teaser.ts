@@ -100,11 +100,12 @@ export function teaser(): Teaser {
 }
 
 /**
- * The chapter navigator. A second `<nav>` inside the page content, named
- * distinctly from the shared bar's so `landmark-unique` stays satisfied, and
- * sticky beneath the bar rather than under it -- the offset is measured from the
- * bar at runtime rather than hard-coded, because the bar changes height at
- * 560px and a guessed constant would put this half behind it on a phone.
+ * The exhibit strip, the shared jump menu every lab carries under its Challenge
+ * callout: one numbered cell per exhibit in page order, the Challenge last. A
+ * second `<nav>` in the page, named "Exhibits" so `landmark-unique` stays
+ * satisfied beside the shared bar's. The numbers are aria-hidden, so each link is
+ * named by its title alone. The `chapter-link` class and `data-chapter` stay:
+ * the scroll-spy in main.ts and the tests find the links by them.
  */
 export const CHAPTERS: readonly { id: string; label: string }[] = [
   { id: 'act1', label: 'Trail dies' },
@@ -112,20 +113,22 @@ export const CHAPTERS: readonly { id: string; label: string }[] = [
   { id: 'act3', label: 'Key sieve' },
   { id: 'act4', label: 'Boomerang' },
   { id: 'act5', label: 'Switch explains it' },
-  // The Challenge is not an act, so its link carries no act number.
+  // Act 0 is the reference card for the cipher; it stands after Act 5 on the page.
+  { id: 'act0', label: 'The cipher' },
+  { id: 'act6', label: 'Why anyone cares' },
   { id: 'challenge', label: 'Challenge' },
 ];
 
 export function chapterNav(): HTMLElement {
-  return el('nav', { class: 'chapters', 'aria-label': 'Chapters', id: 'chapters' }, [
+  return el('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits', id: 'chapters' }, [
     el(
       'ol',
-      { class: 'chapter-list', role: 'list' },
+      { role: 'list' },
       CHAPTERS.map((c, i) =>
-        el('li', { class: 'chapter-item', role: 'listitem' }, [
-          el('a', { class: 'chapter-link', href: `#${c.id}`, 'data-chapter': c.id }, [
-            ...(c.id.startsWith('act') ? [el('span', { class: 'chapter-num', 'aria-hidden': 'true', text: String(i + 1) })] : []),
-            document.createTextNode(c.label),
+        el('li', {}, [
+          el('a', { class: 'exhibit-strip-item chapter-link', href: `#${c.id}`, 'data-chapter': c.id }, [
+            el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
+            document.createTextNode(` ${c.label}`),
           ]),
         ])
       )
@@ -134,9 +137,10 @@ export function chapterNav(): HTMLElement {
 }
 
 /**
- * Keep the sticky offset correct by measuring the shared bar instead of guessing
- * it. Runs once and on resize; the CSS carries a sane fallback so the page is
- * never broken if this does not run.
+ * Keep the anchor offset (`scroll-margin-top`) correct by measuring the sticky
+ * shared bar instead of guessing it, because the bar changes height at 560px.
+ * Runs once and on resize; the CSS carries a sane fallback so the page is never
+ * broken if this does not run.
  */
 export function trackTopbarHeight(): void {
   const bar = document.querySelector('.cl-topbar');

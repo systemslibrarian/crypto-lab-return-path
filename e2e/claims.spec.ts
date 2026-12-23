@@ -967,9 +967,15 @@ test('the scripture footer is the last visible element, verbatim and once', asyn
   await expect(footers).toHaveText(
     'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31'
   );
+  // The footer closes the page's one content column, so it is checked as the last
+  // element at every level up to <body>: nothing follows it anywhere in the page.
   const isLast = await page.evaluate(() => {
     const f = document.querySelector('.scripture-footer');
-    return f !== null && document.body.lastElementChild === f;
+    if (f === null) return false;
+    for (let el: Element | null = f; el && el !== document.body; el = el.parentElement) {
+      if (el.nextElementSibling !== null) return false;
+    }
+    return f.closest('body') === document.body;
   });
   expect(isLast).toBe(true);
 });

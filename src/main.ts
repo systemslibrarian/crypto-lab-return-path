@@ -117,15 +117,7 @@ function intro(): HTMLElement {
   ]);
 }
 
-function footer(): HTMLElement {
-  return el('footer', { class: 'scripture-footer' }, [
-    el('p', {
-      text: 'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
-    }),
-  ]);
-}
-
-/** Mark the chapter whose section is currently in view. */
+/** Underline the exhibit-strip cell whose section is currently in view (aria-current). */
 function trackChapters(): void {
   const links = new Map<string, HTMLElement>();
   for (const c of CHAPTERS) {
@@ -214,7 +206,6 @@ function mount(): void {
 
   const main = el('main', {}, [
     tease.node,
-    chapterNav(),
     intro(),
     decay.node,
     impossible.node,
@@ -227,8 +218,10 @@ function mount(): void {
     honestyPanel(),
   ]);
 
-  app.append(hero(), challengeCallout(), main);
-  document.body.append(footer());
+  // The shared page order: hero, Challenge callout, exhibit strip, the exhibits. The
+  // Challenge panel, Further reading, Related demos and the scripture footer follow
+  // #app in index.html, in the same column.
+  app.append(hero(), challengeCallout(), chapterNav(), main);
   trackTopbarHeight();
   trackChapters();
 

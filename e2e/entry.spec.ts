@@ -133,8 +133,8 @@ test('every chapter link points at a section that exists', async ({ page }) => {
   await page.goto('.');
   await settle(page);
   const links = page.locator('.chapter-link');
-  // Five acts and, last, the Challenge.
-  await expect(links).toHaveCount(6);
+  // The exhibit strip: Acts 1 to 5, Act 0, Act 6 and, last, the Challenge.
+  await expect(links).toHaveCount(8);
   for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute('href') ?? ''))) {
     expect(href).toMatch(/^#/);
     await expect(page.locator(href)).toHaveCount(1);

@@ -184,9 +184,9 @@ export function watchPageErrors(page: Page): string[] {
  *
  * The shared `.cl-topbar` carries an explicit `role="banner"`. This lab's own
  * hero is a `<div class="cl-hero">`, not a `<header>`, so nothing here implies a
- * second banner today - but the lab DOES ship a `<footer>` appended to `<body>`,
- * and the shared bar's `dedupeBanner()` exists because other labs in this fleet
- * shipped a second `<header>`. Asserting the OUTCOME rather than the markup is
+ * second banner today - but the lab DOES ship a `<footer>` outside every
+ * sectioning element, and the shared bar's `dedupeBanner()` exists because other
+ * labs in this fleet shipped a second `<header>`. Asserting the OUTCOME rather than the markup is
  * what catches a hero re-templated from a lab that uses `<header>`.
  */
 export async function assertSingleBanner(page: Page): Promise<void> {
@@ -336,8 +336,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // ── The teaser: the page's headline claim, above the fold ───────────────
   await expect(page.locator('#teaser .teaser-cell-val')).toHaveCount(2);
   await expect(page.locator('#teaser-step')).toBeEnabled();
-  // Five acts and, last, the Challenge.
-  await expect(page.locator('.chapter-link')).toHaveCount(6);
+  // The exhibit strip: Acts 1 to 5, Act 0, Act 6 and, last, the Challenge.
+  await expect(page.locator('.chapter-link')).toHaveCount(8);
 
   // Result containers are labelled REGIONS with a busy flag, not live statuses:
   // a `status` wrapped around a whole panel re-reads charts, tables and verdicts
@@ -704,8 +704,9 @@ export async function scan(page: Page, label: string): Promise<void> {
   // The landmark four are still wanted because they are best-practice rather
   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
   // has the shape they catch: a sticky `<header role="banner">` above a
-  // `<div id="app">` holding an `<aside class="cl-hero-why">`, two `<nav>`s
-  // (the shared actions and the tablist wrapper), one `<main>` and a footer.
+  // `<div id="app">` holding an `<aside class="cl-hero-why">`, three `<nav>`s
+  // (the shared actions, the exhibit strip and Related demos), one `<main>` and
+  // a footer.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([
@@ -838,23 +839,22 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('a.cl-skip-link')).toBeFocused();
   await scanAt('the shared skip link focused, slid in from top:-3rem');
 
-  // ── The teaser and the chapter navigator ────────────────────────────────
-  // Both are new chrome above the acts, and both are sticky or near-sticky, so
-  // they are painted over other content at every scroll position.
+  // ── The teaser and the exhibit strip ────────────────────────────────────
+  // Both are chrome above the acts, so each is scanned in its own focused state.
   await page.locator('#teaser-step').focus();
   await expect(page.locator('#teaser-step')).toBeFocused();
   await scanAt('the teaser action focused, above the fold');
 
   await page.locator('.chapter-link').first().focus();
   await expect(page.locator('.chapter-link').first()).toBeFocused();
-  await scanAt('the first chapter link focused');
+  await scanAt('the first exhibit-strip link focused');
 
-  // The chapter row marks the section in view, which repaints a pill to the
-  // accent fill with its own ink -- a state no arrival scan reaches.
+  // The strip marks the section in view, which draws the accent underline under
+  // its cell -- a state no arrival scan reaches.
   await page.locator('.chapter-link[data-chapter="act3"]').click();
   await expect(page.locator('#act3')).toBeInViewport();
   await expect(page.locator('.chapter-link[aria-current="true"]')).not.toHaveCount(0);
-  await scanAt('scrolled to Act 3, its chapter pill marked current');
+  await scanAt('scrolled to Act 3, its strip cell marked current');
   await page.evaluate(() => window.scrollTo(0, 0));
 
   // ── Act 5: the quartet walk, every step ─────────────────────────────────
