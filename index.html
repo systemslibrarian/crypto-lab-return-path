@@ -155,13 +155,32 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Source of the textbook S-box.</strong> Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002. <a href="https://doi.org/10.1080/0161-110291890885" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-110291890885</a>. A step-by-step tutorial that applies differential and linear cryptanalysis to a basic substitution-permutation network and reports experimental results. This lab&#39;s default S-box comes from it, and its account of the difference distribution table and of building a differential trail is the background Act 1 assumes.</li>
+      <li><strong>Impossible-differential attack on Skipjack.</strong> Eli Biham, Alex Biryukov, Adi Shamir. Cryptanalysis of Skipjack Reduced to 31 Rounds Using Impossible Differentials. Journal of Cryptology 18(4), pp. 291–311, 2005. <a href="https://doi.org/10.1007/s00145-005-0129-3" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-005-0129-3</a>. Breaks Skipjack reduced to 31 of its 32 rounds with a 24-round impossible differential: every key guess that would produce a difference that cannot occur is struck out. Act 3 runs the same kind of key sieve on the toy cipher, with a three-round impossible differential aimed at the last round. This is the journal version of the EUROCRYPT ’99 paper.</li>
+      <li><strong>Miss-in-the-middle attacks.</strong> Eli Biham, Alex Biryukov, Adi Shamir. Miss in the Middle Attacks on IDEA and Khufu. Fast Software Encryption (FSE ’99), Lecture Notes in Computer Science, pp. 124–138, 1999. <a href="https://doi.org/10.1007/3-540-48519-8_10" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48519-8_10</a>. Names the technique “miss in the middle” and applies it to IDEA and Khufu: a difference followed forward and a difference followed backward that can never meet in the middle. Act 2&#39;s diagram draws that meeting on the toy cipher, with the forward-reachable and backward-required middle differences and their empty intersection.</li>
+      <li><strong>Original boomerang attack.</strong> David Wagner. The Boomerang Attack. Fast Software Encryption (FSE ’99), Lecture Notes in Computer Science, pp. 156–170, 1999. <a href="https://doi.org/10.1007/3-540-48519-8_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48519-8_12</a>. Introduces the boomerang: two short differentials, one through each half of the cipher, joined by quartets that go forward by encryption and come back by adaptive chosen-ciphertext decryption, with the p²q² estimate of how often they return. Wagner applied it to COCONUT98, a cipher designed to resist conventional differential cryptanalysis. Act 4 runs the quartet procedure against that estimate, and the Challenge asks students to write the attack in Python.</li>
+      <li><strong>Why the p²q² estimate can fail.</strong> Sean Murphy. The Return of the Cryptographic Boomerang. IEEE Transactions on Information Theory 57(4), pp. 2517–2521, 2011. <a href="https://doi.org/10.1109/TIT.2011.2111091" target="_blank" rel="noopener noreferrer">doi:10.1109/TIT.2011.2111091</a>. Gives realistic examples in which boomerang analysis yields highly inaccurate probabilities, and concludes that security estimates based on boomerang or rectangle analysis must be viewed sceptically. Acts 4 and 5 measure the estimate missing on the toy cipher, including a switch whose two trails can never join.</li>
+      <li><strong>The Boomerang Connectivity Table.</strong> Carlos Cid, Tao Huang, Thomas Peyrin, Yu Sasaki, Ling Song. Boomerang Connectivity Table: A New Cryptanalysis Tool. Advances in Cryptology – EUROCRYPT 2018, Lecture Notes in Computer Science, pp. 683–714, 2018. <a href="https://doi.org/10.1007/978-3-319-78375-8_22" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-78375-8_22</a>. Defines the BCT, which counts how often the boomerang&#39;s round trip through one S-box layer returns, and uses it to account for the switch between the two halves. Act 5 computes the BCT from the page&#39;s S-box and measures the switch over all 256 middle states against it. An open copy is IACR ePrint 2018/161.</li>
+      <li><strong>Related-key boomerangs on the full AES.</strong> Alex Biryukov, Dmitry Khovratovich. Related-Key Cryptanalysis of the Full AES-192 and AES-256. Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science, pp. 1–18, 2009. <a href="https://doi.org/10.1007/978-3-642-10366-7_1" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-10366-7_1</a>. Related-key boomerang attacks on the full AES-192 and AES-256, built with the ladder switch and the S-box switch. The first case in Act 5 is an instance of that switching; the related-key model is far stronger than the single-key one in this lab, which does not implement it. An open copy is IACR ePrint 2009/317.</li>
       <li><strong>AES component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The defining AES construction specification for the component named in the lab.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-biham-lens/">Biham Lens</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-matsui-line/">Matsui Line</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-misty-lens/">Misty Lens</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <script type="module" src="/src/main.ts"></script>
   </body>

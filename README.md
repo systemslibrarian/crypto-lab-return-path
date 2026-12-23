@@ -306,21 +306,6 @@ npm run test:challenge-mutations  # 48 deliberate mistakes in the Challenge rule
 runs across this fleet, and the GitHub runner image already carries the libraries
 Chromium needs.
 
-## Related Demos
-
-This is the third lab on one cipher, and the three are meant to be read in order.
-
-- **[Biham Lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/)** —
-  differential cryptanalysis, and where this cipher is defined. Start here if
-  "differential" is new; Act 1 assumes it.
-- **[Matsui Line](https://systemslibrarian.github.io/crypto-lab-matsui-line/)** —
-  linear cryptanalysis on the same cipher, and the piling-up lemma's prediction
-  missing. The same shape of lesson as Act 1 here, in different mathematics.
-- **[Misty Lens](https://systemslibrarian.github.io/crypto-lab-misty-lens/)** —
-  the related-key *sandwich* distinguisher on MISTY1 and KASUMI: the boomerang's
-  close relative, in the stronger attack model this lab does not enter.
-- The rest of the suite: **[Crypto Lab](https://crypto-lab.systemslibrarian.dev/)**.
-
 ## Build & Verify
 
 **169 unit tests (Vitest), all passing**, 9 of them for the Challenge, plus **8 tests
@@ -409,8 +394,29 @@ longer the newest, including for the purpose of clearing its busy state.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Source of the textbook S-box.** Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002. [doi:10.1080/0161-110291890885](https://doi.org/10.1080/0161-110291890885). A step-by-step tutorial that applies differential and linear cryptanalysis to a basic substitution-permutation network and reports experimental results. This lab's default S-box comes from it, and its account of the difference distribution table and of building a differential trail is the background Act 1 assumes.
+- **Impossible-differential attack on Skipjack.** Eli Biham, Alex Biryukov, Adi Shamir. Cryptanalysis of Skipjack Reduced to 31 Rounds Using Impossible Differentials. Journal of Cryptology 18(4), pp. 291–311, 2005. [doi:10.1007/s00145-005-0129-3](https://doi.org/10.1007/s00145-005-0129-3). Breaks Skipjack reduced to 31 of its 32 rounds with a 24-round impossible differential: every key guess that would produce a difference that cannot occur is struck out. Act 3 runs the same kind of key sieve on the toy cipher, with a three-round impossible differential aimed at the last round. This is the journal version of the EUROCRYPT ’99 paper.
+- **Miss-in-the-middle attacks.** Eli Biham, Alex Biryukov, Adi Shamir. Miss in the Middle Attacks on IDEA and Khufu. Fast Software Encryption (FSE ’99), Lecture Notes in Computer Science, pp. 124–138, 1999. [doi:10.1007/3-540-48519-8_10](https://doi.org/10.1007/3-540-48519-8_10). Names the technique “miss in the middle” and applies it to IDEA and Khufu: a difference followed forward and a difference followed backward that can never meet in the middle. Act 2's diagram draws that meeting on the toy cipher, with the forward-reachable and backward-required middle differences and their empty intersection.
+- **Original boomerang attack.** David Wagner. The Boomerang Attack. Fast Software Encryption (FSE ’99), Lecture Notes in Computer Science, pp. 156–170, 1999. [doi:10.1007/3-540-48519-8_12](https://doi.org/10.1007/3-540-48519-8_12). Introduces the boomerang: two short differentials, one through each half of the cipher, joined by quartets that go forward by encryption and come back by adaptive chosen-ciphertext decryption, with the p²q² estimate of how often they return. Wagner applied it to COCONUT98, a cipher designed to resist conventional differential cryptanalysis. Act 4 runs the quartet procedure against that estimate, and the Challenge asks students to write the attack in Python.
+- **Why the p²q² estimate can fail.** Sean Murphy. The Return of the Cryptographic Boomerang. IEEE Transactions on Information Theory 57(4), pp. 2517–2521, 2011. [doi:10.1109/TIT.2011.2111091](https://doi.org/10.1109/TIT.2011.2111091). Gives realistic examples in which boomerang analysis yields highly inaccurate probabilities, and concludes that security estimates based on boomerang or rectangle analysis must be viewed sceptically. Acts 4 and 5 measure the estimate missing on the toy cipher, including a switch whose two trails can never join.
+- **The Boomerang Connectivity Table.** Carlos Cid, Tao Huang, Thomas Peyrin, Yu Sasaki, Ling Song. Boomerang Connectivity Table: A New Cryptanalysis Tool. Advances in Cryptology – EUROCRYPT 2018, Lecture Notes in Computer Science, pp. 683–714, 2018. [doi:10.1007/978-3-319-78375-8_22](https://doi.org/10.1007/978-3-319-78375-8_22). Defines the BCT, which counts how often the boomerang's round trip through one S-box layer returns, and uses it to account for the switch between the two halves. Act 5 computes the BCT from the page's S-box and measures the switch over all 256 middle states against it. An open copy is IACR ePrint 2018/161.
+- **Related-key boomerangs on the full AES.** Alex Biryukov, Dmitry Khovratovich. Related-Key Cryptanalysis of the Full AES-192 and AES-256. Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science, pp. 1–18, 2009. [doi:10.1007/978-3-642-10366-7_1](https://doi.org/10.1007/978-3-642-10366-7_1). Related-key boomerang attacks on the full AES-192 and AES-256, built with the ladder switch and the S-box switch. The first case in Act 5 is an instance of that switching; the related-key model is far stronger than the single-key one in this lab, which does not implement it. An open copy is IACR ePrint 2009/317.
 - **AES component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES construction specification for the component named in the lab.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+This is the third lab on one cipher: Biham Lens defines it and Matsui Line breaks it linearly, and the three are meant to be read in order.
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Biham Lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/)
+- [Matsui Line](https://systemslibrarian.github.io/crypto-lab-matsui-line/)
+- [Misty Lens](https://systemslibrarian.github.io/crypto-lab-misty-lens/)
+
+<!-- END GENERATED RELATED DEMOS -->

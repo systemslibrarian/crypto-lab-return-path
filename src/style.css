@@ -1277,6 +1277,11 @@ details[open] > summary::before {
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+/* Related demos follows Further reading, in the same column. */
+.related-demos { width: calc(100% - 2rem); max-width: 1100px; margin: 0 auto 1.5rem; }
+.related-demos h2 { margin: 0 0 0.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
 
 /* ── Student Challenge (the shared panel brings its own stylesheet) ───── */
 /* The shared stylesheet draws the callout, its link and the two badges with --accent,

@@ -17,6 +17,133 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
       "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "catalogId": "CL18475",
+      "doi": "10.1080/0161-110291890885",
+      "title": "A Tutorial on Linear and Differential Cryptanalysis",
+      "authors": [
+        "Howard M. Heys"
+      ],
+      "year": "2002",
+      "venue": "Cryptologia",
+      "publisher": "Taylor & Francis",
+      "volume": "26",
+      "issue": "3",
+      "pages": "189-221",
+      "citation": "Howard M. Heys. A Tutorial on Linear and Differential Cryptanalysis. Cryptologia 26(3), pp. 189–221, 2002.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-110291890885",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex gives the title in capitals, 2002, first author Howard M. Heys, volume 26, issue 3; it matches the catalog row. The note was checked against the OpenAlex abstract; the S-box is the one src/crypto/sbox.ts attributes to the tutorial."
+    },
+    {
+      "catalogId": "CL26355",
+      "doi": "10.1007/s00145-005-0129-3",
+      "title": "Cryptanalysis of Skipjack Reduced to 31 Rounds Using Impossible Differentials",
+      "authors": [
+        "Eli Biham",
+        "Alex Biryukov",
+        "Adi Shamir"
+      ],
+      "year": "2005",
+      "venue": "Journal of Cryptology",
+      "publisher": "Springer Science+Business Media",
+      "volume": "18",
+      "issue": "4",
+      "pages": "291-311",
+      "citation": "Eli Biham, Alex Biryukov, Adi Shamir. Cryptanalysis of Skipjack Reduced to 31 Rounds Using Impossible Differentials. Journal of Cryptology 18(4), pp. 291–311, 2005.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-005-0129-3",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex gives the same title, 2005, first author Eli Biham, volume 18, issue 4; it matches the catalog row. Chosen over the EUROCRYPT ’99 version (10.1007/3-540-48910-x_2, catalog row CL15282, whose title carries an appended suffix and which has no year or authors). OpenAlex has no abstract for either version; the note rests on the title and on the round counts the lab's Act 6 already states."
+    },
+    {
+      "catalogId": "CM672",
+      "doi": "10.1007/3-540-48519-8_10",
+      "title": "Miss in the Middle Attacks on IDEA and Khufu",
+      "authors": [
+        "Eli Biham",
+        "Alex Biryukov",
+        "Adi Shamir"
+      ],
+      "year": "1999",
+      "venue": "Fast Software Encryption (FSE ’99)",
+      "publisher": "Springer Science+Business Media",
+      "pages": "124-138",
+      "citation": "Eli Biham, Alex Biryukov, Adi Shamir. Miss in the Middle Attacks on IDEA and Khufu. Fast Software Encryption (FSE ’99), Lecture Notes in Computer Science, pp. 124–138, 1999.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48519-8_10",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex gives the same title, 1999 and first author Eli Biham; it matches the catalog row. OpenAlex has no abstract; the note rests on the title and on what the lab's Act 6 attributes to the paper."
+    },
+    {
+      "catalogId": "CM685",
+      "doi": "10.1007/3-540-48519-8_12",
+      "title": "The Boomerang Attack",
+      "authors": [
+        "David Wagner"
+      ],
+      "year": "1999",
+      "venue": "Fast Software Encryption (FSE ’99)",
+      "publisher": "Springer Science+Business Media",
+      "pages": "156-170",
+      "citation": "David Wagner. The Boomerang Attack. Fast Software Encryption (FSE ’99), Lecture Notes in Computer Science, pp. 156–170, 1999.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48519-8_12",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex gives the same title, 1999 and first author David A. Wagner; it matches the catalog row. OpenAlex has no abstract; the note rests on the title and on what the lab's Act 6 attributes to the paper (the quartet procedure, the p²q² estimate, COCONUT98)."
+    },
+    {
+      "catalogId": "CL24377",
+      "doi": "10.1109/TIT.2011.2111091",
+      "title": "The Return of the Cryptographic Boomerang",
+      "authors": [
+        "Sean Murphy"
+      ],
+      "year": "2011",
+      "venue": "IEEE Transactions on Information Theory",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "volume": "57",
+      "issue": "4",
+      "pages": "2517-2521",
+      "citation": "Sean Murphy. The Return of the Cryptographic Boomerang. IEEE Transactions on Information Theory 57(4), pp. 2517–2521, 2011.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TIT.2011.2111091",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex gives the same title, 2011, author Sean Patrick Murphy, volume 57, issue 4; it matches the catalog row. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "catalogId": "EP2018-0161",
+      "doi": "10.1007/978-3-319-78375-8_22",
+      "title": "Boomerang Connectivity Table: A New Cryptanalysis Tool",
+      "authors": [
+        "Carlos Cid",
+        "Tao Huang",
+        "Thomas Peyrin",
+        "Yu Sasaki",
+        "Ling Song"
+      ],
+      "year": "2018",
+      "venue": "Advances in Cryptology – EUROCRYPT 2018",
+      "publisher": "Springer Science+Business Media",
+      "pages": "683-714",
+      "citation": "Carlos Cid, Tao Huang, Thomas Peyrin, Yu Sasaki, Ling Song. Boomerang Connectivity Table: A New Cryptanalysis Tool. Advances in Cryptology – EUROCRYPT 2018, Lecture Notes in Computer Science, pp. 683–714, 2018.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-78375-8_22",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex gives the same title, 2018 and first author Carlos Cid; it matches the catalog row (ePrint 2018/161). OpenAlex has no abstract; the note rests on the title and on what the lab's Act 6 attributes to the paper."
+    },
+    {
+      "catalogId": "EP2009-0317",
+      "doi": "10.1007/978-3-642-10366-7_1",
+      "title": "Related-Key Cryptanalysis of the Full AES-192 and AES-256",
+      "authors": [
+        "Alex Biryukov",
+        "Dmitry Khovratovich"
+      ],
+      "year": "2009",
+      "venue": "Advances in Cryptology – ASIACRYPT 2009",
+      "publisher": "Springer Science+Business Media",
+      "pages": "1-18",
+      "citation": "Alex Biryukov, Dmitry Khovratovich. Related-Key Cryptanalysis of the Full AES-192 and AES-256. Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science, pp. 1–18, 2009.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-10366-7_1",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex gives the same title, 2009 and first author Alex Biryukov; it matches the catalog row (ePrint 2009/317). OpenAlex has no abstract; the note rests on the title and on what the lab's Act 6 attributes to the paper (the ladder switch and the S-box switch)."
     }
   ]
 }
