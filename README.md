@@ -295,7 +295,7 @@ npm run dev          # http://localhost:5173/crypto-lab-return-path/
 ```
 
 ```sh
-npm test             # 8 Python kit tests, then 169 unit tests (Vitest)
+npm test             # 15 Python kit tests, then 169 unit tests (Vitest)
 npm run build        # tsc --noEmit && vite build
 npx playwright install chromium
 npm run test:a11y    # the axe WCAG 2.1 A/AA gate
