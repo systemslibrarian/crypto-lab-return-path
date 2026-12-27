@@ -309,7 +309,7 @@ Chromium needs.
 
 ## Build & Verify
 
-**169 unit tests (Vitest), all passing**, 9 of them for the Challenge, plus **8 tests
+**169 unit tests (Vitest), all passing**, 9 of them for the Challenge, plus **15 tests
 for the Python kit**. The checks that matter most:
 
 | What | Where |

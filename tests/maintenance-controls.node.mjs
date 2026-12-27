@@ -129,4 +129,12 @@ test('the README quotes the suite sizes the spec files declare', () => {
   assert.equal(entry, 7);
   assert.match(readme, new RegExp(`# ${claims} claims tests \\+ ${entry} entry-experience gates`));
   assert.match(readme, new RegExp(`\\(\`e2e/claims\\.spec\\.ts\`, ${claims} tests\\)`));
+  // The Python kit count appears twice: beside the command and in the prose.
+  const kit = ['test_kit.py', 'test_separate_process.py'].reduce(
+    (n, file) =>
+      n + (readFileSync(new URL(`python/tests/${file}`, root), 'utf8').match(/^    def test_/gm) ?? []).length,
+    0,
+  );
+  assert.match(readme, new RegExp(`# ${kit} Python kit tests`));
+  assert.match(readme, new RegExp(`\\*\\*${kit} tests\\s+for the Python kit\\*\\*`));
 });
